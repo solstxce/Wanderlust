@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust - Tourist Itinerary Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">✈️</span>
+                <span class="logo-text">Wanderlust</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#planner">Plan Trip</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+        
+        <div class="hero-content">
+            <h1>Plan Your Perfect Adventure</h1>
+            <p>AI-powered itineraries crafted just for you. Discover attractions, restaurants, and events tailored to your interests.</p>
+            <a href="#planner" class="btn btn-primary">Start Planning</a>
+        </div>
+        
+        <div class="hero-decoration">
+            <div class="floating-icon" style="--delay: 0s;">🗺️</div>
+            <div class="floating-icon" style="--delay: 1s;">🏛️</div>
+            <div class="floating-icon" style="--delay: 2s;">🍽️</div>
+            <div class="floating-icon" style="--delay: 3s;">🎭</div>
+        </div>
+    </header>
+
+    <!-- Main Planner Section -->
+    <section id="planner" class="planner-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Create Your Itinerary</h2>
+                <p>Tell us about your trip and we'll craft the perfect plan</p>
+            </div>
+            
+            <form id="itinerary-form" class="planner-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="destination">
+                            <span class="icon">📍</span>
+                            Destination
+                        </label>
+                        <input type="text" id="destination" name="destination" 
+                               placeholder="e.g., Paris, France" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="start-date">
+                            <span class="icon">📅</span>
+                            Start Date
+                        </label>
+                        <input type="date" id="start-date" name="start_date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="end-date">
+                            <span class="icon">📅</span>
+                            End Date
+                        </label>
+                        <input type="date" id="end-date" name="end_date" required>
+                    </div>
+                </div>
+                
+                <div class="form-grid budget-grid">
+                    <div class="form-group">
+                        <label for="budget">
+                            <span class="icon">💰</span>
+                            Budget (INR)
+                        </label>
+                        <select id="budget-range" name="budget_range">
+                            <option value="">Select budget range</option>
+                            <option value="budget">Budget (₹4,000-8,000/day)</option>
+                            <option value="moderate">Moderate (₹8,000-16,000/day)</option>
+                            <option value="comfortable">Comfortable (₹16,000-28,000/day)</option>
+                            <option value="luxury">Luxury (₹28,000+/day)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="budget-custom">
+                            <span class="icon">💵</span>
+                            Or Custom Daily Budget (Optional)
+                        </label>
+                        <input type="number" id="budget-custom" name="budget_custom" 
+                               placeholder="e.g., 10000" min="0" step="100">
+                    </div>
+                </div>
+                
+                <div class="form-group interests-group">
+                    <label>
+                        <span class="icon">❤️</span>
+                        Your Interests
+                    </label>
+                    <div class="interests-grid">
+                        <label class="interest-chip">
+                            <input type="checkbox" name="interests" value="culture">
+                            <span>🏛️ Culture & History</span>
+                        </label>
+                        <label class="interest-chip">
+                            <input type="checkbox" name="interests" value="food">
+                            <span>🍽️ Food & Dining</span>
+                        </label>
+                        <label class="interest-chip">
+                            <input type="checkbox" name="interests" value="adventure">
+                            <span>🏔️ Adventure</span>
+                        </label>
+                        <label class="interest-chip">
+                            <input type="checkbox" name="interests" value="nature">
+                            <span>🌿 Nature</span>
+                        </label>
+                        <label class="interest-chip">
+                            <input type="checkbox" name="interests" value="nightlife">
+                            <span>🌙 Nightlife</span>
+                        </label>
+                        <label class="interest-chip">
+                            <input type="checkbox" name="interests" value="shopping">
+                            <span>🛍️ Shopping</span>
+                        </label>
+                        <label class="interest-chip">
+                            <input type="checkbox" name="interests" value="relaxation">
+                            <span>🧘 Relaxation</span>
+                        </label>
+                        <label class="interest-chip">
+                            <input type="checkbox" name="interests" value="art">
+                            <span>🎨 Art & Museums</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-large">
+                    <span class="btn-text">Generate Itinerary</span>
+                    <span class="btn-icon">✨</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Loading State -->
+    <div id="loading" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="loader"></div>
+            <p>Crafting your perfect adventure...</p>
+            <span class="loading-subtext">Gathering attractions, restaurants & events</span>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <section id="results" class="results-section hidden">
+        <div class="container">
+            <div class="results-header">
+                <h2>Your Itinerary</h2>
+                <div id="trip-summary" class="trip-summary"></div>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="itinerary">📋 Day-by-Day</button>
+                <button class="tab-btn" data-tab="attractions">🏛️ Attractions</button>
+                <button class="tab-btn" data-tab="restaurants">🍽️ Restaurants</button>
+                <button class="tab-btn" data-tab="events">🎭 Events</button>
+            </div>
+            
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <div id="tab-itinerary" class="tab-pane active">
+                    <div id="itinerary-container" class="itinerary-container"></div>
+                </div>
+                
+                <div id="tab-attractions" class="tab-pane">
+                    <div id="attractions-container" class="places-grid"></div>
+                </div>
+                
+                <div id="tab-restaurants" class="tab-pane">
+                    <div id="restaurants-container" class="places-grid"></div>
+                </div>
+                
+                <div id="tab-events" class="tab-pane">
+                    <div id="events-container" class="events-grid"></div>
+                </div>
+            </div>
+            
+            <!-- Budget Estimate -->
+            <div id="budget-section" class="budget-section hidden">
+                <h3>💰 Estimated Budget</h3>
+                <div id="budget-content" class="budget-content"></div>
+            </div>
+            
+            <!-- Tips Section -->
+            <div id="tips-section" class="tips-section hidden">
+                <h3>💡 Travel Tips</h3>
+                <ul id="tips-list" class="tips-list"></ul>
+            </div>
+            
+            <div class="results-actions">
+                <button onclick="window.print()" class="btn btn-secondary">🖨️ Print Itinerary</button>
+                <button onclick="scrollToPlanner()" class="btn btn-outline">✏️ Plan Another Trip</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Wanderlust?</h2>
+                <p>Smart travel planning powered by AI and real-time data</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Planning</h3>
+                    <p>Gemini AI creates personalized itineraries based on your interests and travel style.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Live Data</h3>
+                    <p>Real-time information on attractions, restaurants, and ratings from Google Maps.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎭</div>
+                    <h3>Local Events</h3>
+                    <p>Discover concerts, festivals, and events happening during your visit.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Optimized Schedules</h3>
+                    <p>Smart time management with realistic durations and travel times.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">✈️</span>
+                    <span class="logo-text">Wanderlust</span>
+                    <p>Making travel planning effortless and exciting.</p>
+                </div>
+                <div class="footer-links">
+                    <p>Powered by Google Maps, Eventbrite & Gemini AI</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Wanderlust. Plan your next adventure. Platform by DevaRockz</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Google Maps Script -->
+    {% if google_maps_key %}
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_key }}&libraries=places"></script>
+    {% endif %}
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
